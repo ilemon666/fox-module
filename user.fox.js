@@ -1,4 +1,4 @@
-// user.fox.js v1.3.0
+// user.fox.js v1.4.0
 // 创作者聚合单人影片目录 + PikPak 点播：目录来自你自己的服务，点播走 PikPak。
 // 服务地址不在文件里写死，装好后在模块设置里的“服务地址”自己填一次
 // （你的 Worker 地址）；填好打开一次列表，地址就记住了，详情页直接用。
@@ -11,7 +11,7 @@
 var WidgetMetadata = {
   id: "user.fox",
   title: "Fox",
-  version: "1.3.0",
+  version: "1.4.0",
   requiredVersion: "0.0.7",
   description: "创作者聚合单人影片目录 + PikPak 点播",
   globalParams: [
@@ -24,6 +24,7 @@ var WidgetMetadata = {
         { name: "page", title: "页码", type: "page" },
         { name: "period", title: "年份", type: "enumeration", value: "latest", enumOptions: [
           { title: "最新", value: "latest" },
+          { title: "有资源", value: "ready" },
           { title: "2026", value: "2026" },
           { title: "2025", value: "2025" },
           { title: "2024", value: "2024" },
@@ -40,6 +41,7 @@ var WidgetMetadata = {
         { name: "page", title: "页码", type: "page" },
         { name: "period", title: "年份", type: "enumeration", value: "latest", enumOptions: [
           { title: "最新", value: "latest" },
+          { title: "有资源", value: "ready" },
           { title: "2026", value: "2026" },
           { title: "2025", value: "2025" },
           { title: "2024", value: "2024" },
@@ -56,6 +58,7 @@ var WidgetMetadata = {
         { name: "page", title: "页码", type: "page" },
         { name: "period", title: "年份", type: "enumeration", value: "latest", enumOptions: [
           { title: "最新", value: "latest" },
+          { title: "有资源", value: "ready" },
           { title: "2026", value: "2026" },
           { title: "2025", value: "2025" },
           { title: "2024", value: "2024" },
@@ -72,6 +75,7 @@ var WidgetMetadata = {
         { name: "page", title: "页码", type: "page" },
         { name: "period", title: "年份", type: "enumeration", value: "latest", enumOptions: [
           { title: "最新", value: "latest" },
+          { title: "有资源", value: "ready" },
           { title: "2026", value: "2026" },
           { title: "2025", value: "2025" },
           { title: "2024", value: "2024" },
@@ -88,6 +92,7 @@ var WidgetMetadata = {
         { name: "page", title: "页码", type: "page" },
         { name: "period", title: "年份", type: "enumeration", value: "latest", enumOptions: [
           { title: "最新", value: "latest" },
+          { title: "有资源", value: "ready" },
           { title: "2026", value: "2026" },
           { title: "2025", value: "2025" },
           { title: "2024", value: "2024" },
@@ -104,6 +109,7 @@ var WidgetMetadata = {
         { name: "page", title: "页码", type: "page" },
         { name: "period", title: "年份", type: "enumeration", value: "latest", enumOptions: [
           { title: "最新", value: "latest" },
+          { title: "有资源", value: "ready" },
           { title: "2026", value: "2026" },
           { title: "2025", value: "2025" },
           { title: "2024", value: "2024" },
@@ -141,7 +147,8 @@ function freshPlayUrl(u) {
   return u + sep + "t=" + Date.now();
 }
 function toItem(c) {
-  var sub = (c.modelName || c.model || "") + (c.date ? " · " + c.date : "");
+  var sub = (c.modelName || c.model || "") + (c.date ? " · " + c.date : "")
+    + (c.resourceLabel ? " · " + c.resourceLabel : "");
   return {
     id: c.id, type: "url", link: c.url || c.id,
     title: c.title || "",
@@ -172,7 +179,7 @@ async function loadSection(params, section) {
   var url = b + "/catalog?section=" + encodeURIComponent(section) + "&period=" + encodeURIComponent(period) + "&page=" + page;
   var d = await getJson(url);
   if (!Array.isArray(d.items)) throw new Error("服务没给目录");
-  if (!d.items.length) throw new Error("这一分区下暂无影片");
+  if (!d.items.length) throw new Error(period === "ready" ? "这一区暂时还没查到有资源的，后台还在扫" : "这一分区下暂无影片");
   return d.items.map(toItem);
 }
 
