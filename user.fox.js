@@ -1,17 +1,17 @@
-// user.fox.js v1.1.1
+// user.fox.js v1.2.0
 // 创作者聚合单人影片目录 + PikPak 点播：目录来自你自己的服务，点播走 PikPak。
 // 服务地址不在文件里写死，装好后在模块设置里的“服务地址”自己填一次
 // （你的 Worker 地址）；填好打开一次列表，地址就记住了，详情页直接用。
 // 凭证（PikPak 授权）只存在你自己 Cloudflare 账号的 Secret 里，不进这个模块。
-// 五个分区（Sweetie Fox / Little Caprice / Eva Elfie / Kate Kuray /
-// MollyRedWolf），各带年份筛选
+// 八个分区（Sweetie Fox / Little Caprice / Eva Elfie / Kate Kuray /
+// MollyRedWolf / Kovicki / Sushibunniii / Missmoons），各带年份筛选
 // （最新/2026–2020）；搜索标题+表演者名；详情只看不下（/scene + peek），
 // 点播放才下载（loadResource）；loadResource 只认 fox: 前缀，防跨模块串话。
 
 var WidgetMetadata = {
   id: "user.fox",
   title: "Fox",
-  version: "1.1.1",
+  version: "1.2.0",
   requiredVersion: "0.0.7",
   description: "创作者聚合单人影片目录 + PikPak 点播",
   globalParams: [
@@ -84,6 +84,54 @@ var WidgetMetadata = {
     },
     {
       id: "molly_redwolf", title: "MollyRedWolf", functionName: "loadMollyRedwolf", cacheDuration: 21600,
+      params: [
+        { name: "page", title: "页码", type: "page" },
+        { name: "period", title: "年份", type: "enumeration", value: "latest", enumOptions: [
+          { title: "最新", value: "latest" },
+          { title: "2026", value: "2026" },
+          { title: "2025", value: "2025" },
+          { title: "2024", value: "2024" },
+          { title: "2023", value: "2023" },
+          { title: "2022", value: "2022" },
+          { title: "2021", value: "2021" },
+          { title: "2020", value: "2020" },
+        ] },
+      ],
+    },
+    {
+      id: "kovicki", title: "Kovicki", functionName: "loadKovicki", cacheDuration: 21600,
+      params: [
+        { name: "page", title: "页码", type: "page" },
+        { name: "period", title: "年份", type: "enumeration", value: "latest", enumOptions: [
+          { title: "最新", value: "latest" },
+          { title: "2026", value: "2026" },
+          { title: "2025", value: "2025" },
+          { title: "2024", value: "2024" },
+          { title: "2023", value: "2023" },
+          { title: "2022", value: "2022" },
+          { title: "2021", value: "2021" },
+          { title: "2020", value: "2020" },
+        ] },
+      ],
+    },
+    {
+      id: "sushibunniii", title: "Sushibunniii", functionName: "loadSushibunniii", cacheDuration: 21600,
+      params: [
+        { name: "page", title: "页码", type: "page" },
+        { name: "period", title: "年份", type: "enumeration", value: "latest", enumOptions: [
+          { title: "最新", value: "latest" },
+          { title: "2026", value: "2026" },
+          { title: "2025", value: "2025" },
+          { title: "2024", value: "2024" },
+          { title: "2023", value: "2023" },
+          { title: "2022", value: "2022" },
+          { title: "2021", value: "2021" },
+          { title: "2020", value: "2020" },
+        ] },
+      ],
+    },
+    {
+      id: "missmoons", title: "Missmoons", functionName: "loadMissmoons", cacheDuration: 21600,
       params: [
         { name: "page", title: "页码", type: "page" },
         { name: "period", title: "年份", type: "enumeration", value: "latest", enumOptions: [
@@ -178,6 +226,18 @@ async function loadKateKuray(params) {
 
 async function loadMollyRedwolf(params) {
   return loadSection(params, "molly-redwolf");
+}
+
+async function loadKovicki(params) {
+  return loadSection(params, "kovicki");
+}
+
+async function loadSushibunniii(params) {
+  return loadSection(params, "sushibunniii");
+}
+
+async function loadMissmoons(params) {
+  return loadSection(params, "missmoons");
 }
 
 // 失败占位卡（v1.2.2，抄 Catpaw 的做法）：/stream 没给流的时候，
